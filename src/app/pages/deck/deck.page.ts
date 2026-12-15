@@ -23,9 +23,10 @@ import { Deck, DeckRestoreObject, DeckStatus } from '../../shared/deck';
 import { Subscription, timer } from 'rxjs';
 import { Card } from '../../shared/card';
 @Component({
-  selector: 'app-deck',
-  templateUrl: './deck.page.html',
-  styleUrls: ['./deck.page.scss'],
+    selector: 'app-deck',
+    templateUrl: './deck.page.html',
+    styleUrls: ['./deck.page.scss'],
+    standalone: false
 })
 export class DeckPage {
   private static readonly TAG = 'DeckPage';

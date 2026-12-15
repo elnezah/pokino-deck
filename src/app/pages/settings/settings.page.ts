@@ -15,9 +15,10 @@ import { AutoFlipComponent } from 'src/app/modals/settings/auto-flip/auto-flip.c
 import { LanguagesComponent } from 'src/app/modals/settings/languages/languages.component';
 
 @Component({
-  selector: 'app-settings',
-  templateUrl: './settings.page.html',
-  styleUrls: ['./settings.page.scss'],
+    selector: 'app-settings',
+    templateUrl: './settings.page.html',
+    styleUrls: ['./settings.page.scss'],
+    standalone: false
 })
 export class SettingsPage implements OnInit {
   private static readonly TAG = 'SettingsPage';

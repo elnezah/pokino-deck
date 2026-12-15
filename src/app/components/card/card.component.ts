@@ -9,9 +9,10 @@ import {
 import { Card } from 'src/app/shared/card';
 
 @Component({
-  selector: 'app-card',
-  templateUrl: './card.component.html',
-  styleUrls: ['./card.component.scss'],
+    selector: 'app-card',
+    templateUrl: './card.component.html',
+    styleUrls: ['./card.component.scss'],
+    standalone: false
 })
 export class CardComponent implements OnInit, OnChanges {
   private static readonly cTAG = 'CardComponent';

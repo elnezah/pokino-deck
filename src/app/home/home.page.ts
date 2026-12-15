@@ -10,9 +10,10 @@ import { Subscription, timer } from 'rxjs';
 import { Card } from '../shared/card';
 
 @Component({
-  selector: 'app-home',
-  templateUrl: 'home.page.html',
-  styleUrls: ['home.page.scss'],
+    selector: 'app-home',
+    templateUrl: 'home.page.html',
+    styleUrls: ['home.page.scss'],
+    standalone: false
 })
 export class HomePage implements OnInit {
   private static readonly TAG = 'HomePage';

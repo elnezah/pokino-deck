@@ -4,9 +4,10 @@ import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 
 @Component({
-  selector: 'app-about',
-  templateUrl: './about.page.html',
-  styleUrls: ['./about.page.scss'],
+    selector: 'app-about',
+    templateUrl: './about.page.html',
+    styleUrls: ['./about.page.scss'],
+    standalone: false
 })
 export class AboutPage implements OnInit {
   private static readonly TAG = 'AboutPage';

@@ -12,9 +12,10 @@ import {
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
 
 @Component({
-  selector: 'app-languages',
-  templateUrl: './languages.component.html',
-  styleUrls: ['./languages.component.scss'],
+    selector: 'app-languages',
+    templateUrl: './languages.component.html',
+    styleUrls: ['./languages.component.scss'],
+    standalone: false
 })
 export class LanguagesComponent implements OnInit, OnChanges {
   private static readonly TAG = 'LanguagesComponent';

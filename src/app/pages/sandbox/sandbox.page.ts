@@ -4,9 +4,10 @@ import { Deck } from './../../shared/deck';
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-sandbox',
-  templateUrl: './sandbox.page.html',
-  styleUrls: ['./sandbox.page.scss'],
+    selector: 'app-sandbox',
+    templateUrl: './sandbox.page.html',
+    styleUrls: ['./sandbox.page.scss'],
+    standalone: false
 })
 export class SandboxPage implements OnInit {
   private static readonly TAG = 'SandboxPage';

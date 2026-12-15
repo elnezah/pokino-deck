@@ -2,9 +2,10 @@ import { ModalController } from '@ionic/angular';
 import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-auto-flip',
-  templateUrl: './auto-flip.component.html',
-  styleUrls: ['./auto-flip.component.scss'],
+    selector: 'app-auto-flip',
+    templateUrl: './auto-flip.component.html',
+    styleUrls: ['./auto-flip.component.scss'],
+    standalone: false
 })
 export class AutoFlipComponent implements OnInit {
   private static readonly TAG = 'AutoFlipComponent';

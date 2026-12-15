@@ -10,9 +10,10 @@ import {
 } from '@angular/core';
 
 @Component({
-  selector: 'app-check-card',
-  templateUrl: './check-card.component.html',
-  styleUrls: ['./check-card.component.scss'],
+    selector: 'app-check-card',
+    templateUrl: './check-card.component.html',
+    styleUrls: ['./check-card.component.scss'],
+    standalone: false
 })
 export class CheckCardComponent implements OnInit, OnChanges {
   private static readonly TAG = 'CheckCardComponent';
