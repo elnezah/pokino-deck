@@ -18,6 +18,8 @@ module.exports = tseslint.config(
       // NgModule-based on purpose until the optional standalone migration (plan phase 21)
       '@angular-eslint/prefer-standalone': 'off',
       '@angular-eslint/prefer-inject': 'off',
+      // Components keep ChangeDetectionStrategy.Eager (old Default); the app relies on it (plan R10)
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
       '@typescript-eslint/no-unused-vars': 'warn',
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/no-empty-function': 'warn',
