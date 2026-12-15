@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { GetResult, Storage } from '@capacitor/storage';
+import { GetResult, Preferences } from '@capacitor/preferences';
 
 // Local storage constants
 /**
@@ -43,17 +43,19 @@ export const lsKeySavedDeck = 'lsKeySavedDeck';
 export class DataRepositoryService {
   private static readonly TAG = 'DataRepositoryService';
 
-  public constructor() {}
+  public constructor() {
+    Preferences.migrate();
+  }
 
   public async localStorageSet(key: string, value: string): Promise<void> {
-    return await Storage.set({ key, value });
+    return await Preferences.set({ key, value });
   }
 
   public async localStorageCheck(key: string): Promise<GetResult> {
-    return await Storage.get({ key });
+    return await Preferences.get({ key });
   }
 
   public async localStorageRemove(key: string): Promise<void> {
-    return await Storage.remove({ key });
+    return await Preferences.remove({ key });
   }
 }
