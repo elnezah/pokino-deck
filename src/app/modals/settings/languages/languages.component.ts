@@ -1,7 +1,7 @@
 import { ToolboxService } from './../../../services/toolbox.service';
 import { Card } from 'src/app/shared/card';
 import { TranslateService } from '@ngx-translate/core';
-import { ModalController } from '@ionic/angular';
+import { ModalController } from '@ionic/angular/lazy';
 import {
   Component,
   Input,

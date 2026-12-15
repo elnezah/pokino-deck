@@ -14,5 +14,5 @@ ChromeAndroid >=89
 Firefox >=75
 Firefox ESR
 Edge >=89
-Safari >=15
-iOS >=15
+Safari >=16
+iOS >=16

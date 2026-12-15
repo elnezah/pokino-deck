@@ -4,7 +4,7 @@ import {
   lsKeyAutoflipTime,
 } from './../services/data-repository.service';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { AnimationController } from '@ionic/angular';
+import { AnimationController } from '@ionic/angular/lazy';
 import { Deck, DeckStatus } from '../shared/deck';
 import { Subscription, timer } from 'rxjs';
 import { Card } from '../shared/card';

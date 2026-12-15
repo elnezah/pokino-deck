@@ -10,7 +10,7 @@ import {
   lsKeyVoiceVolume,
 } from './../../services/data-repository.service';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { ModalController } from '@ionic/angular';
+import { ModalController } from '@ionic/angular/lazy';
 import { AutoFlipComponent } from 'src/app/modals/settings/auto-flip/auto-flip.component';
 import { LanguagesComponent } from 'src/app/modals/settings/languages/languages.component';
 

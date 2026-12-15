@@ -1,4 +1,4 @@
-import { ModalController } from '@ionic/angular';
+import { ModalController } from '@ionic/angular/lazy';
 import { Deck } from './../../shared/deck';
 import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 

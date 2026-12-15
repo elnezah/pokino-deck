@@ -18,7 +18,7 @@ import {
   ModalController,
   NavController,
   ToastController,
-} from '@ionic/angular';
+} from '@ionic/angular/lazy';
 import { Deck, DeckRestoreObject, DeckStatus } from '../../shared/deck';
 import { Subscription, timer } from 'rxjs';
 import { Card } from '../../shared/card';

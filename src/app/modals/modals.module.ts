@@ -5,7 +5,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AutoFlipComponent } from './settings/auto-flip/auto-flip.component';
 import { NgModule } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
-import { IonicModule } from '@ionic/angular';
+import { IonicModule } from '@ionic/angular/lazy';
 import { LanguagesComponent } from './settings/languages/languages.component';
 
 @NgModule({
