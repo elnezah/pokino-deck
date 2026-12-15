@@ -1,4 +1,5 @@
 import { TranslateService } from '@ngx-translate/core';
+import { firstValueFrom } from 'rxjs';
 import {
   DataRepositoryService,
   lsKeyAutoflipTime,
@@ -71,12 +72,12 @@ export class SettingsPage implements OnInit {
 
     // If user cancelled, restore language in use and exit
     if (res.role === 'cancel') {
-      await this.translate
-        .use(
+      await firstValueFrom(
+        this.translate.use(
           (await localStorage.getItem(lsKeyUserLanguage)) ??
             this.translate.getBrowserLang()
         )
-        .toPromise();
+      );
       return;
     }
 

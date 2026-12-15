@@ -5,6 +5,7 @@ import {
 } from './services/data-repository.service';
 import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { firstValueFrom } from 'rxjs';
 
 interface SideMenuEntry {
   textKey: string;
@@ -68,9 +69,11 @@ export class AppComponent implements OnInit {
       ).value;
 
       if (userLanguage) {
-        await this.translate.use(userLanguage).toPromise();
+        await firstValueFrom(this.translate.use(userLanguage));
       } else {
-        await this.translate.use(this.translate.getBrowserLang()).toPromise();
+        await firstValueFrom(
+          this.translate.use(this.translate.getBrowserLang())
+        );
       }
     } catch (e) {
       console.error(AppComponent.TAG, 'error loading browser language', e);
