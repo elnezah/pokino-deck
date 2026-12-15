@@ -2,5 +2,8 @@
 	"appId": "es.elpokino.app",
 	"appName": "pokino-deck",
 	"webDir": "www",
+	"server": {
+		"androidScheme": "http"
+	},
 	"hideLogs": true
 }
