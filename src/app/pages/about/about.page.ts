@@ -1,5 +1,5 @@
 import { ModalController } from '@ionic/angular';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 
@@ -7,6 +7,7 @@ import { Capacitor } from '@capacitor/core';
     selector: 'app-about',
     templateUrl: './about.page.html',
     styleUrls: ['./about.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AboutPage implements OnInit {

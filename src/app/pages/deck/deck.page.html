@@ -60,7 +60,7 @@
   @if (showProgress) {
     <ion-item color="dark" (click)="showHelp('progressBar')">
       <ion-icon slot="start" name="layers-outline"></ion-icon>
-      <ion-progress-bar [value]="deckStatus?.playedCars / deckStatus?.totalCards"></ion-progress-bar>
+      <ion-progress-bar [value]="$safeNavigationMigration(deckStatus?.playedCars) / $safeNavigationMigration(deckStatus?.totalCards)"></ion-progress-bar>
       <ion-text color="light" slot="end">
         {{deckStatus?.playedCars}}&nbsp;/&nbsp;{{deckStatus?.totalCards}}
       </ion-text>

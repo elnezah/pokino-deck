@@ -3,7 +3,7 @@ import {
   DataRepositoryService,
   lsKeyAutoflipTime,
 } from './../services/data-repository.service';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AnimationController } from '@ionic/angular';
 import { Deck, DeckStatus } from '../shared/deck';
 import { Subscription, timer } from 'rxjs';
@@ -13,6 +13,7 @@ import { Card } from '../shared/card';
     selector: 'app-home',
     templateUrl: 'home.page.html',
     styleUrls: ['home.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class HomePage implements OnInit {

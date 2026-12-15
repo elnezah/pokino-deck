@@ -8,6 +8,7 @@ import {
   OnChanges,
   OnInit,
   SimpleChanges,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
 
@@ -15,6 +16,7 @@ import { TextToSpeech } from '@capacitor-community/text-to-speech';
     selector: 'app-languages',
     templateUrl: './languages.component.html',
     styleUrls: ['./languages.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LanguagesComponent implements OnInit, OnChanges {

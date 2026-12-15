@@ -11,7 +11,7 @@ import {
   lsKeyAutoflipTime,
   lsKeySavedDeck,
 } from '../../services/data-repository.service';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {
   AlertController,
   AnimationController,
@@ -26,6 +26,7 @@ import { Card } from '../../shared/card';
     selector: 'app-deck',
     templateUrl: './deck.page.html',
     styleUrls: ['./deck.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DeckPage {

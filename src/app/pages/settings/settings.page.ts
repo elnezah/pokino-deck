@@ -9,7 +9,7 @@ import {
   lsKeyVoiceType,
   lsKeyVoiceVolume,
 } from './../../services/data-repository.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { AutoFlipComponent } from 'src/app/modals/settings/auto-flip/auto-flip.component';
 import { LanguagesComponent } from 'src/app/modals/settings/languages/languages.component';
@@ -18,6 +18,7 @@ import { LanguagesComponent } from 'src/app/modals/settings/languages/languages.
     selector: 'app-settings',
     templateUrl: './settings.page.html',
     styleUrls: ['./settings.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SettingsPage implements OnInit {

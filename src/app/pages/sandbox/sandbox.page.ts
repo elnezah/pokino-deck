@@ -1,12 +1,13 @@
 import { DataRepositoryService } from './../../services/data-repository.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Deck } from './../../shared/deck';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
     selector: 'app-sandbox',
     templateUrl: './sandbox.page.html',
     styleUrls: ['./sandbox.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SandboxPage implements OnInit {

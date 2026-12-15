@@ -5,6 +5,7 @@ import {
   OnChanges,
   OnInit,
   SimpleChanges,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { trigger, transition, style, animate } from '@angular/animations';
 
@@ -20,6 +21,7 @@ import { trigger, transition, style, animate } from '@angular/animations';
             ]),
         ]),
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PlayedCardsStripComponent implements OnInit, OnChanges {
