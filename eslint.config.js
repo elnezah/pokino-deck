@@ -15,6 +15,8 @@ module.exports = tseslint.config(
     rules: {
       // The legacy (pre-upgrade) config did not enforce these. Kept as warnings
       // so the upgrade does not add lint errors over the baseline.
+      // NgModule-based on purpose until the optional standalone migration (plan phase 21)
+      '@angular-eslint/prefer-standalone': 'off',
       '@typescript-eslint/no-unused-vars': 'warn',
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/no-empty-function': 'warn',
