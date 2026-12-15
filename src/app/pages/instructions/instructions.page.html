@@ -28,9 +28,11 @@
       </ion-item>
       <ion-text color="dark" slot="content">
         <ol>
-          <li *ngFor="let i of instructionsPoints">
-            {{'INSTRUCTIONS.text_instructions_' + i | translate}}
-          </li>
+          @for (i of instructionsPoints; track i) {
+            <li>
+              {{'INSTRUCTIONS.text_instructions_' + i | translate}}
+            </li>
+          }
         </ol>
       </ion-text>
     </ion-accordion>
@@ -49,9 +51,11 @@
           {{'INSTRUCTIONS.subtitle_clarifications' | translate}}
         </h3>
         <ol>
-          <li *ngFor="let i of clarificationsPoints">
-            {{'INSTRUCTIONS.text_clarifications_' + i | translate}}
-          </li>
+          @for (i of clarificationsPoints; track i) {
+            <li>
+              {{'INSTRUCTIONS.text_clarifications_' + i | translate}}
+            </li>
+          }
         </ol>
       </ion-text>
     </ion-accordion>
@@ -67,21 +71,21 @@
       </ion-item>
 
       <div slot="content">
-        <ion-card *ngFor="let prize of prizes">
-          <ion-card-header>
-            <ion-title>
-              {{prize.titleKey| translate | uppercase}}
-            </ion-title>
-          </ion-card-header>
-
-          <ion-card-content>
-            <ion-img [src]="prize.imagePath"></ion-img>
-
-            <ion-text color="medium" class="ion-margin-top" style="display: block;">
-              {{prize.textKey | translate}}
-            </ion-text>
-          </ion-card-content>
-        </ion-card>
+        @for (prize of prizes; track prize) {
+          <ion-card>
+            <ion-card-header>
+              <ion-title>
+                {{prize.titleKey| translate | uppercase}}
+              </ion-title>
+            </ion-card-header>
+            <ion-card-content>
+              <ion-img [src]="prize.imagePath"></ion-img>
+              <ion-text color="medium" class="ion-margin-top" style="display: block;">
+                {{prize.textKey | translate}}
+              </ion-text>
+            </ion-card-content>
+          </ion-card>
+        }
       </div>
     </ion-accordion>
   </ion-accordion-group>

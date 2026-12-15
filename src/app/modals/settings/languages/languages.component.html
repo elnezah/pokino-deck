@@ -16,14 +16,18 @@
   <!-- Languages -->
   <ion-item>
     <ion-select [label]="'SETTINGS.LANGUAGE_VOICE.app_language' | translate" [(ngModel)]="userLanguage" interface="popover" (ionChange)="onUserLanguageChange()">
-      <ion-select-option *ngFor="let l of appLanguages" [value]="l.code">{{l.name}}</ion-select-option>
+      @for (l of appLanguages; track l) {
+        <ion-select-option [value]="l.code">{{l.name}}</ion-select-option>
+      }
     </ion-select>
   </ion-item>
 
   <!-- Voice type -->
   <ion-item lines="none">
     <ion-select [label]="'SETTINGS.LANGUAGE_VOICE.app_voice' | translate" [(ngModel)]="userVoiceType" interface="popover">
-      <ion-select-option *ngFor="let v of ttsVoicesForUserLang" [value]="v">{{v}}</ion-select-option>
+      @for (v of ttsVoicesForUserLang; track v) {
+        <ion-select-option [value]="v">{{v}}</ion-select-option>
+      }
     </ion-select>
 
   </ion-item>
@@ -56,9 +60,9 @@
   </ion-item>
 
   <ion-item>
-      <ion-button (click)="onClickOnTestVoice()" shape="round" style="width: 100%;">
-        {{'SETTINGS.LANGUAGE_VOICE.button_test_voice' | translate}}
-      </ion-button>
+    <ion-button (click)="onClickOnTestVoice()" shape="round" style="width: 100%;">
+      {{'SETTINGS.LANGUAGE_VOICE.button_test_voice' | translate}}
+    </ion-button>
   </ion-item>
 </ion-content>
 

@@ -14,12 +14,14 @@
       </ion-header>
       <ion-content color="dark">
         <ion-list>
-          <ion-menu-toggle autoHide="false" *ngFor="let e of sideMenuEntries">
-            <ion-item [routerLink]="e.link" color="dark" class="main-menu-item">
-              <ion-icon slot="start" [name]="e.iconName"></ion-icon>
-              <ion-label>{{e.textKey | translate | uppercase}}</ion-label>
-            </ion-item>
-          </ion-menu-toggle>
+          @for (e of sideMenuEntries; track e) {
+            <ion-menu-toggle autoHide="false">
+              <ion-item [routerLink]="e.link" color="dark" class="main-menu-item">
+                <ion-icon slot="start" [name]="e.iconName"></ion-icon>
+                <ion-label>{{e.textKey | translate | uppercase}}</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          }
         </ion-list>
       </ion-content>
     </ion-menu>

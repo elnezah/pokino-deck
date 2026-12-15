@@ -1,3 +1,5 @@
-<span class="card-container" *ngFor="let card of cardsToShow" [@slideInOut]>
-  <app-card [card]="card"></app-card>
-</span>
+@for (card of cardsToShow; track card) {
+  <span class="card-container" [@slideInOut]>
+    <app-card [card]="card"></app-card>
+  </span>
+}
