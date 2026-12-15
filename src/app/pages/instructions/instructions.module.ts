@@ -1,4 +1,4 @@
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -12,7 +12,7 @@ import { InstructionsPage } from './instructions.page';
     FormsModule,
     IonicModule,
     InstructionsPageRoutingModule,
-    TranslateModule
+    TranslatePipe
   ],
   declarations: [InstructionsPage]
 })

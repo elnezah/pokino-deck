@@ -1,4 +1,4 @@
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ComponentsModule } from './../../components/components.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -17,7 +17,7 @@ import { DeckPage } from './deck.page';
     FormsModule,
     IonicModule,
     DeckPageRoutingModule,
-    TranslateModule
+    TranslatePipe
   ],
   declarations: [DeckPage],
 })

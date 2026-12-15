@@ -62,7 +62,7 @@ export class AppComponent implements OnInit {
 
   public async ngOnInit(): Promise<void> {
     // Configure ngx-translate
-    this.translate.setDefaultLang('es');
+    // The fallback language ('es') is configured in AppModule (provideTranslateService)
     try {
       const userLanguage = (
         await this.repo.localStorageCheck(lsKeyUserLanguage)

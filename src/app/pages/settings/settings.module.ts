@@ -1,4 +1,4 @@
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ModalsModule } from './../../modals/modals.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -14,7 +14,7 @@ import { SettingsPage } from './settings.page';
     IonicModule,
     SettingsPageRoutingModule,
     ModalsModule,
-    TranslateModule
+    TranslatePipe
   ],
   declarations: [SettingsPage]
 })
