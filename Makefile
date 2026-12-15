@@ -32,15 +32,15 @@ install: ## Install npm dependencies from package-lock.json (npm ci)
 
 .PHONY: build
 build: ## Development web build into www/
-	$(NPX) ionic build
+	$(NPX) ng build
 
 .PHONY: build-prod
 build-prod: ## Production web build into www/ (enforces bundle budget)
-	$(NPX) ionic build --prod
+	$(NPX) ng build --configuration production
 
 .PHONY: run
 run: ## Serve the app in the browser with live reload (ionic serve)
-	$(NPX) ionic serve
+	$(NPX) ng serve
 
 .PHONY: dev
 dev: run ## Alias for run
@@ -95,11 +95,11 @@ android-open: ## Open android/ in Android Studio
 
 .PHONY: android-run
 android-run: ## Build, sync and run on a device/emulator
-	$(NPX) ionic cap run android --external
+	$(NPX) cap run android
 
 .PHONY: android-livereload
 android-livereload: ## Run on device with live reload from the dev server
-	$(NPX) ionic cap run android -l --external --open
+	$(NPX) cap run android -l --host=0.0.0.0
 
 .PHONY: android-apk
 android-apk: ## Gradle debug APK (needs JDK 17; run `make android` first)
