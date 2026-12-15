@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "angular-developer": {
+      "commit": "aa846543408fa3e25c84d5ec9ad31569f437093e",
+      "computedHash": "66c997bf604f471bc99a1c2fdf47b4ec180d612114d9c33bb63eedfbb772327c",
+      "skillPath": "angular-developer/SKILL.md",
+      "source": "angular/skills",
+      "sourceType": "github"
+    },
+    "capacitor-angular": {
+      "commit": "532e06cad697c7c0cc495424f27a1be7ce6c72f9",
+      "computedHash": "8e4022627f3cd99e6a16702a3856231034fbfc4050d610bacde63865b13ccea6",
+      "skillPath": "skills/capacitor-angular/SKILL.md",
+      "source": "capawesome-team/skills",
+      "sourceType": "github"
+    },
+    "capacitor-app-upgrades": {
+      "commit": "532e06cad697c7c0cc495424f27a1be7ce6c72f9",
+      "computedHash": "02a2e8e3791ca8ec740b6694b4e5ca9945e116f3d67a6c7111c17b07956e3575",
+      "skillPath": "skills/capacitor-app-upgrades/SKILL.md",
+      "source": "capawesome-team/skills",
+      "sourceType": "github"
+    },
+    "capacitor-plugin-upgrades": {
+      "commit": "532e06cad697c7c0cc495424f27a1be7ce6c72f9",
+      "computedHash": "7d4d2b06ea2c5f30ca604c5053be5956bd86c37deb2d03e61409465d308e9c35",
+      "skillPath": "skills/capacitor-plugin-upgrades/SKILL.md",
+      "source": "capawesome-team/skills",
+      "sourceType": "github"
+    },
+    "ionic-angular": {
+      "commit": "532e06cad697c7c0cc495424f27a1be7ce6c72f9",
+      "computedHash": "818cf6d25cc16c6b1fe7fef80775a2051f6d46e5551218052b114620d0f93653",
+      "skillPath": "skills/ionic-angular/SKILL.md",
+      "source": "capawesome-team/skills",
+      "sourceType": "github"
+    },
+    "ionic-app-upgrades": {
+      "commit": "532e06cad697c7c0cc495424f27a1be7ce6c72f9",
+      "computedHash": "6498a9f57e9c566b0ae0599ee5bc509296df7f3807f3c9fbfb8b39b5d6456b05",
+      "skillPath": "skills/ionic-app-upgrades/SKILL.md",
+      "source": "capawesome-team/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
