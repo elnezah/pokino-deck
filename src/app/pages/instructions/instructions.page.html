@@ -79,7 +79,7 @@
               </ion-title>
             </ion-card-header>
             <ion-card-content>
-              <ion-img [src]="prize.imagePath"></ion-img>
+              <img [src]="prize.imagePath" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto;" />
               <ion-text color="medium" class="ion-margin-top" style="display: block;">
                 {{prize.textKey | translate}}
               </ion-text>
