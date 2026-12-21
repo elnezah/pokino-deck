@@ -1,5 +1,5 @@
 <ion-header>
-  <ion-toolbar color="dark">
+  <ion-toolbar>
     <ion-title>{{'INSTRUCTIONS.window_title' | translate}}</ion-title>
 
     <ion-buttons slot="start">
@@ -9,7 +9,7 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <ion-text color="dark">
+  <ion-text>
     <h1>{{'INSTRUCTIONS.title_how_to_play' | translate}}</h1>
     {{'INSTRUCTIONS.text_how_to_play' | translate}}
   </ion-text>
@@ -26,7 +26,7 @@
           </h1>
         </ion-label>
       </ion-item>
-      <ion-text color="dark" slot="content">
+      <ion-text slot="content">
         <ol>
           @for (i of instructionsPoints; track i) {
             <li>
@@ -46,7 +46,7 @@
           </h1>
         </ion-label>
       </ion-item>
-      <ion-text color="dark" slot="content">
+      <ion-text slot="content">
         <h3>
           {{'INSTRUCTIONS.subtitle_clarifications' | translate}}
         </h3>

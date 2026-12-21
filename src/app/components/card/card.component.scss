@@ -8,8 +8,8 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: #fff;
-  box-shadow: 0 0 5px black;
+  background: var(--pk-card-face);
+  box-shadow: var(--pk-shadow-card);
 }
 
 .card-padding {

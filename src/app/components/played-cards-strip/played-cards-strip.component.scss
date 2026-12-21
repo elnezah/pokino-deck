@@ -1,5 +1,6 @@
 :host {
-  background: #000;
+  background: rgba(var(--pk-navy-900-rgb), 0.85);
+  border-top: 2px solid var(--ion-color-secondary);
   height: 8em;
   overflow-y: hidden;
   overflow-x: scroll;

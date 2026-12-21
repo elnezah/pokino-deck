@@ -6,13 +6,12 @@
   border-radius: 3vw;
 
   app-card {
-    box-shadow: 0 0 5px white;
     display: block;
   }
 }
 
 ion-content {
-  --background: url(../../../assets/img/deck-background.jpg) no-repeat center center / cover;
+  --background: var(--pk-table-bg);
 }
 
 app-played-cards-strip {
