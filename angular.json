@@ -36,8 +36,8 @@
               }
             ],
             "styles": [
-              "src/theme/variables.scss",
-              "src/global.scss"
+              "src/global.scss",
+              "src/theme/variables.scss"
             ],
             "scripts": [],
             "extractLicenses": false,
