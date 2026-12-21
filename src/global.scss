@@ -27,5 +27,43 @@
 
 @font-face {
   font-family: 'Rubik';
-  src: url('./assets/fonts/Rubik/Rubik-VariableFont_wght.ttf');
+  src: url('./assets/fonts/Rubik/Rubik-VariableFont_wght.ttf') format('truetype');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
 }
+
+@font-face {
+  font-family: 'Rubik';
+  src: url('./assets/fonts/Rubik/Rubik-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('./assets/fonts/Montserrat/Montserrat-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+ion-button {
+  font-family: var(--pk-font-label);
+  text-transform: uppercase;
+}
+
+// Call-to-action buttons: pill shape and shadow, as on elpokino.es
+ion-button.cta {
+  --border-radius: var(--pk-radius-pill);
+  --box-shadow: var(--pk-shadow-cta);
+  letter-spacing: 0.03em;
+}
+
+ion-header ion-toolbar ion-title {
+  font-family: var(--pk-font-label);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
