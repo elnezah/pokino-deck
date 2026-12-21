@@ -6,7 +6,6 @@
 
 NPX      := npx --no-install
 GRADLEW  := cd android && ./gradlew
-BROWSERS ?= ChromeHeadless
 
 # ─── Help ────────────────────────────────────────────────────────────────────
 
@@ -48,8 +47,8 @@ dev: run ## Alias for run
 # ─── Validation (agents run these) ───────────────────────────────────────────
 
 .PHONY: test
-test: ## Run unit tests once in headless Chrome (Karma + Jasmine)
-	$(NPX) ng test --watch=false --browsers=$(BROWSERS)
+test: ## Run unit tests once (Vitest + jsdom)
+	$(NPX) ng test --watch=false
 
 .PHONY: test-watch
 test-watch: ## Run unit tests in watch mode
