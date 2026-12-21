@@ -62,6 +62,10 @@ lint: ## Lint TS and HTML (angular-eslint)
 lint-fix: ## Lint and apply auto-fixes
 	$(NPX) ng lint --fix
 
+.PHONY: theme-check
+theme-check: ## Check theme rgb values and that src/app has no colour literals
+	python3 scripts/check-theme.py
+
 .PHONY: typecheck
 typecheck: ## Type-check app and spec sources (templates are checked by build)
 	$(NPX) tsc -p tsconfig.app.json --noEmit
