@@ -8,7 +8,7 @@
 
 Pokino Deck is the Android companion app for the "El Pokino" board game. It is a virtual 40-card Spanish deck: it shuffles, flips cards (by hand or on a timer), reads each card aloud with text-to-speech, lets players check a card against what has been played, and saves an unfinished game. The UI is in Spanish and English.
 
-It is one Ionic 6 + Angular 13 (NgModule, lazy-loaded pages) app in `src/`. Capacitor 5 wraps it into the native Android project in `android/`. Settings and the saved deck live in Capacitor Preferences. There is no backend. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+It is one Ionic 9 + Angular 22 (NgModule, lazy-loaded pages, Zone.js kept) app in `src/`. Capacitor 9 wraps it into the native Android project in `android/`. Settings and the saved deck live in Capacitor Preferences. There is no backend. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Module Context
 
@@ -34,20 +34,18 @@ The owner delegated these decisions during harness setup (see [docs/DECISIONS.md
 
 ## Toolchain Reality
 
-The project expects Angular 13's Node range (12.20/14.15/16.10) and JDK 17 for AGP 8.1 / Gradle 8.0. This machine has Node 24, npm 11 and Java 25.
+Angular 22 needs Node ^22.22.3 || ^24.15 || >=26 (`.nvmrc` = 24), and Capacitor 9 / AGP 9 / Gradle 9 need JDK 21 (JDK 17+ minimum). This machine has Node 24, npm 11 and Java 25, so point `JAVA_HOME` at JDK 21 for any `android-*` target (see [docs/SETUP.md](docs/SETUP.md)).
 
-- With the existing `node_modules`, `make lint`, `make typecheck` and `make test` all run on Node 24. Whether `npm ci`/`npm install` work on Node 24 is unverified, so use Node 16 for those (see [docs/SETUP.md](docs/SETUP.md)).
-- Gradle 8.0 can't run on Java 25. Point `JAVA_HOME` at JDK 17 for any `android-*` target.
 - `make doctor` prints the versions you have.
 
 ## Tooling for Agents
 
 **MCP servers** (`.mcp.json`):
 - `angular-cli`: `npx @angular/cli@latest mcp --read-only`. It targets modern Angular, not this v13 workspace. Use it for docs and best-practice lookups. Its workspace or project tools are of limited use until the upgrade.
-- `ionic-framework`, `capacitor`: unofficial docs servers by Capawesome. Check that they match the versions here (Ionic 6, Capacitor 5).
+- `ionic-framework`, `capacitor`: unofficial docs servers by Capawesome. Check that they match the versions here (Ionic 9, Capacitor 9).
 
 **Skills** (`.agents/skills/`, symlinked into `.claude/skills/`; the Angular/Ionic/Capacitor ones are pinned in `skills-lock.json`; `harness-*` are vendored):
-- `angular-developer`, `ionic-angular`, `capacitor-angular`: framework guidance. They target current versions (signals, standalone, Ionic 8/9), so adapt what they say to Angular 13 / NgModules.
+- `angular-developer`, `ionic-angular`, `capacitor-angular`: framework guidance. They target current versions (signals, standalone, Ionic 8/9), so adapt what they say to the NgModule setup.
 - `ionic-app-upgrades`, `capacitor-app-upgrades`: use them for the planned upgrade. `capacitor-plugin-upgrades` is for plugin projects, not this app.
 - `android-release`: the release procedure for this repo.
 - `harness-setup`, `harness-inspect`: maintain this harness.
@@ -59,8 +57,8 @@ The project expects Angular 13's Node range (12.20/14.15/16.10) and JDK 17 for A
 
 ## Known Footguns
 
-### The baseline is red
-`make test` runs 15 specs and 14 fail (`NullInjectorError: No provider for TranslateService` in the scaffolded "should create" specs). `make lint` reports 4 errors (`languages.component.html` `!=`, a JSDoc newline in `deck.page.ts`). Compare counts before and after your change. Don't assume your change broke them.
+### Test and lint baseline
+`make test` runs Vitest (14 tests in `deck`, `card` and `data-repository`, all green). `make lint` reports 3 errors (`!=` in `languages.component.html`) and about 33 warnings. The rules `prefer-standalone`, `prefer-inject` and `prefer-on-push-component-change-detection` are off on purpose until the optional modernization (plan phase 21). Compare counts before and after your change.
 
 ### Card id → card logic is duplicated
 `idToCard` exists in both `src/app/shared/deck.ts` and `src/app/services/toolbox.service.ts`. Change both or merge them. `LanguagesComponent.onClickOnTestVoice` picks `random*40 + 1` (1–40), which never picks id 0 and can pick the invalid id 40.
@@ -69,13 +67,13 @@ The project expects Angular 13's Node range (12.20/14.15/16.10) and JDK 17 for A
 All storage uses Capacitor Preferences through `DataRepositoryService`. One exception: the cancel path in `SettingsPage` reads `window.localStorage` (`settings.page.ts`), which Preferences never writes, so cancel always falls back to the browser language. Don't copy that pattern.
 
 ### App id mismatch
-`capacitor.config.ts` has `appId: 'io.ionic.starter'`, but the Android `applicationId` is `es.elpokino.app`. The native value is the real one. Don't "fix" either without a human, and don't run `cap add android` (it would regenerate the project).
+`capacitor.config.ts` `appId` and the Android `applicationId` are both `es.elpokino.app`. Never change `applicationId`, and don't run `cap add android` (it would regenerate the project).
 
 ### Version lives in Gradle, not package.json
-`package.json` `version` is `0.0.1` and unused. The app version is `versionName`/`versionCode` in `android/app/build.gradle`. The About page reads it through the Cordova `AppVersion` plugin, and only on device (it shows `0.0.0` in the browser).
+`package.json` `version` is `0.0.1` and unused. The app version is `versionName`/`versionCode` in `android/app/build.gradle`. The About page reads it with `App.getInfo()` from `@capacitor/app`, and only on device (it shows `0.0.0` in the browser).
 
 ### Saved-deck lifecycle
 The deck is saved only on `ionViewDidLeave`. A game killed while on the deck page is lost. `Deck.restoreDeck` checks the deck's current `pointer`, not the restore object, so a corrupt saved deck loads unvalidated. `Deck` is `providedIn: 'root'`, but `DeckPage` builds its own with `new Deck(...)`. Injecting `Deck` elsewhere gives a different deck.
 
 ### Stale or hidden pieces
-`e2e/` is the unmodified Protractor scaffold, so don't rely on it. The `sandbox` route is registered but commented out of the side menu. It is a dev playground, not a feature.
+There is no E2E suite (Protractor was removed). The `sandbox` route is registered but commented out of the side menu. It is a dev playground, not a feature.
