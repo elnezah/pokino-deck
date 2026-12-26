@@ -6,6 +6,7 @@ import {
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
+import { Capacitor, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core';
 
 interface SideMenuEntry {
   textKey: string;
@@ -63,6 +64,15 @@ export class AppComponent implements OnInit {
   ) {}
 
   public async ngOnInit(): Promise<void> {
+    // The toolbar under the status bar is navy in light and dark mode, so the status bar
+    // icons must always be light. The navigation bar keeps following the device appearance.
+    if (Capacitor.isNativePlatform()) {
+      await SystemBars.setStyle({
+        style: SystemBarsStyle.Dark,
+        bar: SystemBarType.StatusBar,
+      });
+    }
+
     // Configure ngx-translate
     // The fallback language ('es') is configured in AppModule (provideTranslateService)
     try {
