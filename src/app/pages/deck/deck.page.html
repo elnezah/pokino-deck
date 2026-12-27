@@ -16,27 +16,27 @@
 
       <ion-popover trigger="deck-menu-trigger" triggerAction="click" dismissOnSelect="true">
         <ng-template>
-          <ion-item class="ion-margin-top">
+          <ion-item>
             <ion-checkbox justify="space-between" [checked]="autoflip.isOn" (ionChange)="onChangeAutoflip($event)">{{'DECK.label_flip_auto' | translate}}</ion-checkbox>
           </ion-item>
 
-          <ion-item class="ion-margin-top">
+          <ion-item>
             <ion-checkbox justify="space-between" [checked]="showProgress" (ionChange)="showProgress = !showProgress">{{'DECK.label_show_status' | translate}}</ion-checkbox>
           </ion-item>
 
-          <ion-item class="ion-margin-top">
+          <ion-item>
             <ion-checkbox justify="space-between" [checked]="showPlayedCards" (ionChange)="showPlayedCards = !showPlayedCards">{{'DECK.label_show_played_card_strip' | translate}}</ion-checkbox>
           </ion-item>
 
-          <ion-item class="ion-margin-top">
+          <ion-item>
             <ion-checkbox justify="space-between" [checked]="voice" (ionChange)="voice = !voice">{{'DECK.label_voice' | translate}}</ion-checkbox>
           </ion-item>
 
-          <ion-item class="ion-margin-top" (click)="onClickOnRestart()">
+          <ion-item (click)="onClickOnRestart()">
             <ion-label>{{'DECK.label_restart_deck' | translate}}</ion-label>
           </ion-item>
 
-          <ion-item class="ion-margin-top" (click)="onClickOnCheckCard()">
+          <ion-item lines="none" (click)="onClickOnCheckCard()">
             <ion-label>{{'DECK.label_check_card' | translate}}</ion-label>
           </ion-item>
         </ng-template>
