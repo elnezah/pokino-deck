@@ -10,10 +10,10 @@
     "start": "ng serve",
     "test": "ng test",
     "lint": "ng lint",
-    "cap:sync": "npx cap sync android",
+    "cap:sync": "ng build && npx cap sync android",
     "android:open": "npx cap open android",
-    "android:run": "npx cap run android",
-    "android:live": "npx cap run android -l --host=0.0.0.0"
+    "android:run": "ng build && npx cap run android",
+    "android:live": "bash scripts/android-live.sh"
   },
   "private": true,
   "dependencies": {

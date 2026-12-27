@@ -97,12 +97,12 @@ android-open: ## Open android/ in Android Studio
 	$(NPX) cap open android
 
 .PHONY: android-run
-android-run: ## Build, sync and run on a device/emulator
+android-run: build ## Web build, sync and run on a device/emulator
 	$(NPX) cap run android
 
 .PHONY: android-livereload
 android-livereload: ## Run on device with live reload from the dev server
-	$(NPX) cap run android -l --host=0.0.0.0
+	bash scripts/android-live.sh
 
 .PHONY: android-apk
 android-apk: ## Gradle debug APK (needs JDK 17; run `make android` first)
