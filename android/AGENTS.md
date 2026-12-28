@@ -6,7 +6,7 @@
 
 **Navigation**: ↑ [Root AGENTS.md](../AGENTS.md) · [INVARIANTS.md](../INVARIANTS.md)
 
-The Capacitor 5 tooling created this project, and it still regenerates parts of it. It builds with the Gradle wrapper (Gradle 8.0, AGP 8.1, JDK 17), not with npm. Run it through the root `make android-*` targets.
+The Capacitor tooling created this project, and it still regenerates parts of it. It builds with the Gradle wrapper (Gradle 9.8, AGP 9.4, JDK 21, compile/target SDK 37, min SDK 26), not with npm. Run it through the root `make android-*` targets.
 
 ## Local Invariants
 
@@ -16,9 +16,9 @@ The Capacitor 5 tooling created this project, and it still regenerates parts of 
 
 ## Local Footguns
 
-- **Wrong JDK**: Gradle 8.0 does not run on Java 25. Set `JAVA_HOME` to JDK 17 before `make android-apk`/`android-bundle`, or use Android Studio's bundled JDK 17.
+- **Wrong JDK**: Gradle 9 / AGP 9 need JDK 21 (17 is the minimum) and this machine defaults to Java 25. Set `JAVA_HOME` to JDK 21 before `make android-apk`/`android-bundle`, or use Android Studio's bundled JDK.
 - **Stale web assets**: the APK bundles `app/src/main/assets/public/` (git-ignored), copied from `www/`. Building in Gradle or Android Studio without `make build && make sync` first ships old web code.
 - **Unsigned bundles**: `app/build.gradle` has no `signingConfig`, so `bundleRelease` makes an unsigned AAB. Releases are signed by hand (see the [`android-release` skill](../.agents/skills/android-release/SKILL.md)).
-- **`jcenter()`**: `build.gradle` still lists the deprecated `jcenter()` repository. Leave it alone unless you are doing the dependency upgrade.
-- **Leftover scaffold**: the test sources sit under the `com.getcapacitor.myapp` package (template tests). The app code is in `es.elpokino.app` (`MainActivity` only, which extends `BridgeActivity`).
+- **Leftover scaffold**: the test sources sit under the `com.getcapacitor.myapp` package (template tests). The app code is in `es.elpokino.app` (`MainActivity` only, which extends `BridgeActivity` and calls `EdgeToEdge.enable`).
+- **Live reload dirties the project**: `make android-livereload` (`cap run --url`) edits `AndroidManifest.xml`, `capacitor.config.json` and adds `res/xml/network_security_config.xml`. Revert them (`git checkout android/app/src/main`, delete that xml) before committing.
 - **Ignored files**: `local.properties` (SDK path) and `app/release/*.aab` are git-ignored. Don't commit them.

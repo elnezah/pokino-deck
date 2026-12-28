@@ -1,6 +1,6 @@
 # Dependency upgrade plan: Angular 13 / Ionic 6 / Capacitor 5 → Angular 22 / Ionic 9 / Capacitor 9
 
-Status: PLAN ONLY, nothing implemented. Date: 2026-12-15.
+Status: IMPLEMENTED on branch `upgrade/dependency-upgrade` (phases 0–20; phase 21 optional, not done). Pending before release: TTS on a real device and the in-place update test with the production-signed 1.5.0. Date: 2026-12-15.
 Scope: `package.json`, the Angular workspace (`angular.json`, `tsconfig*.json`, `.eslintrc.json`, `karma.conf.js`, `e2e/`), `src/`, `capacitor.config.ts` and `android/`. iOS is not in the repo and is out of scope.
 Do this before the UI rebrand ([ui-rebrand.md](./ui-rebrand.md)). The rebrand touches the same templates and SCSS that Ionic 7/8/9 change, so it should be built on the final framework versions.
 

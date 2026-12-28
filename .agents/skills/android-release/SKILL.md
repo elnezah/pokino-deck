@@ -11,7 +11,7 @@ description: Prepare a new Android release of Pokino Deck (version bump, product
 
 - A human asked for a release and gave the new `versionName` (or approved one you proposed).
 - The working tree is clean, and you are on a release branch, not `main` (see `docs/CONTRIBUTING.md`).
-- `make doctor` shows JDK 17 is reachable through `JAVA_HOME` (see `android/AGENTS.md`).
+- `make doctor` shows JDK 21 is reachable through `JAVA_HOME` (see `android/AGENTS.md`).
 
 ## Steps
 
@@ -22,7 +22,7 @@ description: Prepare a new Android release of Pokino Deck (version bump, product
 5. `make android-bundle`: builds an **unsigned** `android/app/build/outputs/bundle/release/app-release.aab`.
 6. Commit the version bump locally (`chore(release): vX.Y.Z`). Don't push.
 7. Hand off to the human for:
-   - Signing: Android Studio → *Build → Generate Signed Bundle* with `android/keystore.jks`. [verify with maintainers: where the keystore passwords and alias are stored]
+   - Signing: Android Studio → *Build → Generate Signed Bundle* with `android/keystore.jks`. Before the first upload of a new major, test the in-place update over the previous release signed with the production key (saved deck and settings must survive), and TTS on a real device. [verify with maintainers: where the keystore passwords and alias are stored]
    - Upload to Google Play Console and the release notes (es/en).
 
 ## Completion criteria

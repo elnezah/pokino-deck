@@ -17,10 +17,10 @@ help: ## Show available commands
 	@awk 'BEGIN {FS=":.*## "}; /^[a-zA-Z0-9_-]+:.*## / { printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
 .PHONY: doctor
-doctor: ## Print toolchain versions (expected: Node 16, JDK 17)
-	@echo "node:  $$(node -v 2>/dev/null || echo missing)   (Angular 13 supports ^12.20 || ^14.15 || ^16.10)"
+doctor: ## Print toolchain versions (expected: Node 24, JDK 21)
+	@echo "node:  $$(node -v 2>/dev/null || echo missing)   (Angular 22 needs ^22.22.3 || ^24.15 || >=26)"
 	@echo "npm:   $$(npm -v 2>/dev/null || echo missing)"
-	@echo "java:  $$(java -version 2>&1 | head -n1)   (AGP 8.1 / Gradle 8.0 need JDK 17)"
+	@echo "java:  $$(java -version 2>&1 | head -n1)   (AGP 9 / Gradle 9 need JDK 21)"
 	@echo "JAVA_HOME: $${JAVA_HOME:-unset}"
 
 # ─── Development ─────────────────────────────────────────────────────────────
@@ -105,11 +105,11 @@ android-livereload: ## Run on device with live reload from the dev server
 	bash scripts/android-live.sh
 
 .PHONY: android-apk
-android-apk: ## Gradle debug APK (needs JDK 17; run `make android` first)
+android-apk: ## Gradle debug APK (needs JDK 21; run `make android` first)
 	$(GRADLEW) assembleDebug
 
 .PHONY: android-bundle
-android-bundle: ## Gradle unsigned release AAB (needs JDK 17; run build-prod + sync first)
+android-bundle: ## Gradle unsigned release AAB (needs JDK 21; run build-prod + sync first)
 	$(GRADLEW) bundleRelease
 
 # ─── Maintenance ──────────────────────────────────────────────────────────────
@@ -119,5 +119,5 @@ clean: ## Remove web build output, Angular cache and coverage
 	rm -rf www/ .angular/cache/ coverage/
 
 .PHONY: clean-android
-clean-android: ## Gradle clean (needs JDK 17)
+clean-android: ## Gradle clean (needs JDK 21)
 	$(GRADLEW) clean

@@ -41,7 +41,7 @@ Angular 22 needs Node ^22.22.3 || ^24.15 || >=26 (`.nvmrc` = 24), and Capacitor 
 ## Tooling for Agents
 
 **MCP servers** (`.mcp.json`):
-- `angular-cli`: `npx @angular/cli@latest mcp --read-only`. It targets modern Angular, not this v13 workspace. Use it for docs and best-practice lookups. Its workspace or project tools are of limited use until the upgrade.
+- `angular-cli`: `npx @angular/cli@latest mcp --read-only`. Use it for docs and best-practice lookups.
 - `ionic-framework`, `capacitor`: unofficial docs servers by Capawesome. Check that they match the versions here (Ionic 9, Capacitor 9).
 
 **Skills** (`.agents/skills/`, symlinked into `.claude/skills/`; the Angular/Ionic/Capacitor ones are pinned in `skills-lock.json`; `harness-*` are vendored):

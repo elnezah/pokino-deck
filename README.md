@@ -2,11 +2,11 @@
 
 # Pokino Deck
 
-The Android companion app for the "El Pokino" board game. It is a virtual 40-card Spanish deck that shuffles and flips cards by hand or on a timer, reads each card aloud with text-to-speech, lets players check which cards have been played, and saves an unfinished game. The UI is in Spanish and English. It is built with Ionic 6 + Angular 13 and packaged for Android with Capacitor 5.
+The Android companion app for the "El Pokino" board game. It is a virtual 40-card Spanish deck that shuffles and flips cards by hand or on a timer, reads each card aloud with text-to-speech, lets players check which cards have been played, and saves an unfinished game. The UI is in Spanish and English. It is built with Ionic 9 + Angular 22 and packaged for Android with Capacitor 9.
 
 ## Quickstart
 
-Requires Node 16, make, and, for Android builds, JDK 17 and the Android SDK (platform 33). See [docs/SETUP.md](docs/SETUP.md) for full local setup.
+Requires Node 24, make, and, for Android builds, JDK 21 and the Android SDK (platform 37). See [docs/SETUP.md](docs/SETUP.md) for full local setup.
 
 ```bash
 make install   # npm ci

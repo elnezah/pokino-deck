@@ -5,10 +5,9 @@
 ## Prerequisites
 
 - **OS**: Linux or macOS. Windows is untested. [verify with maintainers]
-- **Node.js**: 16.x (Angular 13 supports `^12.20 || ^14.15 || ^16.10`), with the npm that ships with it. The repo has no `.nvmrc`. Use `nvm install 16 && nvm use 16`.
-- **JDK 17**: required by AGP 8.1 / Gradle 8.0. Gradle 8.0 can't run on newer JDKs (e.g. 25). Android Studio's bundled JDK 17 also works.
-- **Android SDK**: platform 33 (`compileSdkVersion`/`targetSdkVersion` in `android/variables.gradle`), via Android Studio.
-- **Chrome/Chromium**: for `make test` (Karma `ChromeHeadless`). Set `CHROME_BIN` if it isn't on `PATH`.
+- **Node.js**: 24 (`.nvmrc`). Angular 22 needs `^22.22.3 || ^24.15 || >=26`. Use `nvm install 24 && nvm use 24`.
+- **JDK 21**: required by AGP 9 / Gradle 9 (17 is the minimum). Newer JDKs such as 25 are not supported by this Gradle setup. Android Studio's bundled JDK also works.
+- **Android SDK**: platform 37 (`compileSdkVersion`/`targetSdkVersion` in `android/variables.gradle`, min SDK 26), via Android Studio.
 - **make**
 
 ## Installation
@@ -16,7 +15,7 @@
 ```bash
 git clone <repo-url>
 cd pokino-deck
-nvm use 16          # see Prerequisites
+nvm use              # Node 24 from .nvmrc
 make install        # npm ci from package-lock.json
 make doctor         # confirm Node / Java versions
 ```
@@ -52,13 +51,13 @@ make check   # lint + typecheck + test
 
 ## Troubleshooting
 
-### Newer Node than 16
-**Symptom**: Angular CLI prints an unsupported Node.js version warning.
-**Fix**: with an existing `node_modules`, `make lint`, `make typecheck` and `make test` were observed to work on Node 24. For `make install`, use Node 16. The upgrade is tracked in [plans/dependency-upgrade.md](plans/dependency-upgrade.md).
+### Unsupported Node version
+**Symptom**: Angular CLI refuses to run or warns about the Node.js version.
+**Fix**: use Node 24 (`nvm use`).
 
 ### Gradle fails with "Unsupported class file major version"
-**Symptom**: `make android-apk`/`android-bundle` fails right away on a JDK newer than 19.
-**Fix**: install JDK 17 and export `JAVA_HOME` before you run the target.
+**Symptom**: `make android-apk`/`android-bundle` fails right away on a JDK other than 21 (for example 25).
+**Fix**: install JDK 21 and export `JAVA_HOME` before you run the target.
 
 ### Native app shows old web code
 **Fix**: `make build && make sync` (or `make android`) before you build in Gradle or Android Studio.
