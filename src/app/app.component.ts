@@ -3,8 +3,10 @@ import {
   lsKeyAutoflipTime,
   lsKeyUserLanguage,
 } from './services/data-repository.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { firstValueFrom } from 'rxjs';
+import { Capacitor, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core';
 
 interface SideMenuEntry {
   textKey: string;
@@ -14,9 +16,11 @@ interface SideMenuEntry {
 }
 
 @Component({
-  selector: 'app-root',
-  templateUrl: 'app.component.html',
-  styleUrls: ['app.component.scss'],
+    selector: 'app-root',
+    templateUrl: 'app.component.html',
+    styleUrls: ['app.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AppComponent implements OnInit {
   private static readonly TAG = 'AppComponent';
@@ -60,17 +64,28 @@ export class AppComponent implements OnInit {
   ) {}
 
   public async ngOnInit(): Promise<void> {
+    // The toolbar under the status bar is navy in light and dark mode, so the status bar
+    // icons must always be light. The navigation bar keeps following the device appearance.
+    if (Capacitor.isNativePlatform()) {
+      await SystemBars.setStyle({
+        style: SystemBarsStyle.Dark,
+        bar: SystemBarType.StatusBar,
+      });
+    }
+
     // Configure ngx-translate
-    this.translate.setDefaultLang('es');
+    // The fallback language ('es') is configured in AppModule (provideTranslateService)
     try {
       const userLanguage = (
         await this.repo.localStorageCheck(lsKeyUserLanguage)
       ).value;
 
       if (userLanguage) {
-        await this.translate.use(userLanguage).toPromise();
+        await firstValueFrom(this.translate.use(userLanguage));
       } else {
-        await this.translate.use(this.translate.getBrowserLang()).toPromise();
+        await firstValueFrom(
+          this.translate.use(this.translate.getBrowserLang())
+        );
       }
     } catch (e) {
       console.error(AppComponent.TAG, 'error loading browser language', e);

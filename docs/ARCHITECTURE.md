@@ -16,8 +16,8 @@ graph TD
     App -->|HTTP GET ./assets/i18n/*.json| I18n[Bundled translation files]
 ```
 
-- **Web app**: all of the UI and game logic. Angular 13 with Ionic 6 components, built into `www/`.
-- **Android shell**: Capacitor 5 `BridgeActivity` (`MainActivity`). It hosts `www/` in a WebView and exposes the native plugins.
+- **Web app**: all of the UI and game logic. Angular 22 with Ionic 9 components, built into `www/`.
+- **Android shell**: Capacitor 9 `BridgeActivity` (`MainActivity`). It hosts `www/` in a WebView and exposes the native plugins.
 - **Device storage**: Capacitor Preferences. It holds user settings and the saved deck.
 - **TTS engine**: the device's text-to-speech service. It reads each flipped card aloud.
 - **Translation files**: `src/assets/i18n/{en,es}.json`, loaded at runtime by `TranslateHttpLoader` (`src/app/app.module.ts`).

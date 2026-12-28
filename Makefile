@@ -6,7 +6,6 @@
 
 NPX      := npx --no-install
 GRADLEW  := cd android && ./gradlew
-BROWSERS ?= ChromeHeadless
 
 # ─── Help ────────────────────────────────────────────────────────────────────
 
@@ -18,10 +17,10 @@ help: ## Show available commands
 	@awk 'BEGIN {FS=":.*## "}; /^[a-zA-Z0-9_-]+:.*## / { printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
 .PHONY: doctor
-doctor: ## Print toolchain versions (expected: Node 16, JDK 17)
-	@echo "node:  $$(node -v 2>/dev/null || echo missing)   (Angular 13 supports ^12.20 || ^14.15 || ^16.10)"
+doctor: ## Print toolchain versions (expected: Node 24, JDK 21)
+	@echo "node:  $$(node -v 2>/dev/null || echo missing)   (Angular 22 needs ^22.22.3 || ^24.15 || >=26)"
 	@echo "npm:   $$(npm -v 2>/dev/null || echo missing)"
-	@echo "java:  $$(java -version 2>&1 | head -n1)   (AGP 8.1 / Gradle 8.0 need JDK 17)"
+	@echo "java:  $$(java -version 2>&1 | head -n1)   (AGP 9 / Gradle 9 need JDK 21)"
 	@echo "JAVA_HOME: $${JAVA_HOME:-unset}"
 
 # ─── Development ─────────────────────────────────────────────────────────────
@@ -32,15 +31,15 @@ install: ## Install npm dependencies from package-lock.json (npm ci)
 
 .PHONY: build
 build: ## Development web build into www/
-	$(NPX) ionic build
+	$(NPX) ng build
 
 .PHONY: build-prod
 build-prod: ## Production web build into www/ (enforces bundle budget)
-	$(NPX) ionic build --prod
+	$(NPX) ng build --configuration production
 
 .PHONY: run
 run: ## Serve the app in the browser with live reload (ionic serve)
-	$(NPX) ionic serve
+	$(NPX) ng serve
 
 .PHONY: dev
 dev: run ## Alias for run
@@ -48,8 +47,8 @@ dev: run ## Alias for run
 # ─── Validation (agents run these) ───────────────────────────────────────────
 
 .PHONY: test
-test: ## Run unit tests once in headless Chrome (Karma + Jasmine)
-	$(NPX) ng test --watch=false --browsers=$(BROWSERS)
+test: ## Run unit tests once (Vitest + jsdom)
+	$(NPX) ng test --watch=false
 
 .PHONY: test-watch
 test-watch: ## Run unit tests in watch mode
@@ -62,6 +61,10 @@ lint: ## Lint TS and HTML (angular-eslint)
 .PHONY: lint-fix
 lint-fix: ## Lint and apply auto-fixes
 	$(NPX) ng lint --fix
+
+.PHONY: theme-check
+theme-check: ## Check theme rgb values and that src/app has no colour literals
+	python3 scripts/check-theme.py
 
 .PHONY: typecheck
 typecheck: ## Type-check app and spec sources (templates are checked by build)
@@ -94,19 +97,19 @@ android-open: ## Open android/ in Android Studio
 	$(NPX) cap open android
 
 .PHONY: android-run
-android-run: ## Build, sync and run on a device/emulator
-	$(NPX) ionic cap run android --external
+android-run: build ## Web build, sync and run on a device/emulator
+	$(NPX) cap run android
 
 .PHONY: android-livereload
 android-livereload: ## Run on device with live reload from the dev server
-	$(NPX) ionic cap run android -l --external --open
+	bash scripts/android-live.sh
 
 .PHONY: android-apk
-android-apk: ## Gradle debug APK (needs JDK 17; run `make android` first)
+android-apk: ## Gradle debug APK (needs JDK 21; run `make android` first)
 	$(GRADLEW) assembleDebug
 
 .PHONY: android-bundle
-android-bundle: ## Gradle unsigned release AAB (needs JDK 17; run build-prod + sync first)
+android-bundle: ## Gradle unsigned release AAB (needs JDK 21; run build-prod + sync first)
 	$(GRADLEW) bundleRelease
 
 # ─── Maintenance ──────────────────────────────────────────────────────────────
@@ -116,5 +119,5 @@ clean: ## Remove web build output, Angular cache and coverage
 	rm -rf www/ .angular/cache/ coverage/
 
 .PHONY: clean-android
-clean-android: ## Gradle clean (needs JDK 17)
+clean-android: ## Gradle clean (needs JDK 21)
 	$(GRADLEW) clean

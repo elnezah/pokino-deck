@@ -1,0 +1,30 @@
+// Brand primitives. PROVISIONAL: sampled from the new box artwork (docs/plans/ui-rebrand.md §1.2).
+// Replace with the owner's official values. Nothing outside this file and variables.scss should
+// contain a colour literal.
+:root {
+  --pk-navy-900: #0a1a3a;
+  --pk-navy-900-rgb: 10, 26, 58;
+  --pk-navy-800: #13264d;
+  --pk-navy-700: #102b5f;
+  --pk-navy-300: #8fa9e0;
+  --pk-orange-500: #d68618;
+  --pk-orange-500-rgb: 214, 134, 24;
+  --pk-orange-300: #f0a040;
+  --pk-orange-700: #a35f0a;
+  --pk-cream-100: #faf7ee;
+  --pk-cream-200: #ede8d0;
+  --pk-ink: #0b1d40;
+  --pk-ink-muted: #5c6378;
+
+  --pk-card-face: #ffffff;
+  --pk-table-bg: radial-gradient(ellipse at center, var(--pk-navy-800) 0%, var(--pk-navy-900) 100%);
+
+  --pk-radius-card: 3vw;
+  --pk-radius-pill: 100px;
+  --pk-shadow-cta: 0 10px 40px 0 rgba(0, 0, 0, 0.2);
+  --pk-shadow-soft: 2px 2px 3px rgba(0, 0, 0, 0.3);
+  --pk-shadow-card: 0 4px 12px rgba(0, 0, 0, 0.45);
+
+  --pk-font-body: 'Rubik', system-ui, sans-serif;
+  --pk-font-label: 'Montserrat', 'Rubik', system-ui, sans-serif;
+}

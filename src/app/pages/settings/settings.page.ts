@@ -1,4 +1,5 @@
 import { TranslateService } from '@ngx-translate/core';
+import { firstValueFrom } from 'rxjs';
 import {
   DataRepositoryService,
   lsKeyAutoflipTime,
@@ -8,15 +9,17 @@ import {
   lsKeyVoiceType,
   lsKeyVoiceVolume,
 } from './../../services/data-repository.service';
-import { Component, OnInit } from '@angular/core';
-import { ModalController } from '@ionic/angular';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ModalController } from '@ionic/angular/lazy';
 import { AutoFlipComponent } from 'src/app/modals/settings/auto-flip/auto-flip.component';
 import { LanguagesComponent } from 'src/app/modals/settings/languages/languages.component';
 
 @Component({
-  selector: 'app-settings',
-  templateUrl: './settings.page.html',
-  styleUrls: ['./settings.page.scss'],
+    selector: 'app-settings',
+    templateUrl: './settings.page.html',
+    styleUrls: ['./settings.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class SettingsPage implements OnInit {
   private static readonly TAG = 'SettingsPage';
@@ -71,12 +74,12 @@ export class SettingsPage implements OnInit {
 
     // If user cancelled, restore language in use and exit
     if (res.role === 'cancel') {
-      await this.translate
-        .use(
+      await firstValueFrom(
+        this.translate.use(
           (await localStorage.getItem(lsKeyUserLanguage)) ??
             this.translate.getBrowserLang()
         )
-        .toPromise();
+      );
       return;
     }
 

@@ -1,8 +1,8 @@
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonicModule } from '@ionic/angular';
+import { IonicModule } from '@ionic/angular/lazy';
 import { AboutPageRoutingModule } from './about-routing.module';
 import { AboutPage } from './about.page';
 
@@ -12,7 +12,7 @@ import { AboutPage } from './about.page';
     FormsModule,
     IonicModule,
     AboutPageRoutingModule,
-    TranslateModule
+    TranslatePipe
   ],
   declarations: [AboutPage]
 })

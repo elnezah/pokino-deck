@@ -1,5 +1,5 @@
 <ion-header [translucent]="true">
-  <ion-toolbar color="dark" class="ion-text-uppercase">
+  <ion-toolbar class="ion-text-uppercase">
     <ion-buttons slot="start">
       <ion-menu-button autoHide="false"></ion-menu-button>
     </ion-buttons>
@@ -13,15 +13,15 @@
 <ion-content [scrollX]="false" [scrollY]="false">
   <div id="main-container" class="ion-padding">
     <div>
-      <ion-img src="../../assets/img/game_box_transparent.png"></ion-img>
+      <img src="../../assets/img/game_box_transparent.png" alt="" loading="lazy" decoding="async" class="home-logo" />
     </div>
 
-    <ion-button routerLink="/deck" expand="block" size="large">
+    <ion-button routerLink="/deck" expand="block" size="large" color="secondary" class="cta">
       {{'HOME.button_start_deck' | translate}}
     </ion-button>
 
     <div id="copiright-label">
-      © Copyright 2023 POKINO
+      © Copyright 2027 POKINO
     </div>
 
   </div>

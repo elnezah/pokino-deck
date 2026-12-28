@@ -28,7 +28,7 @@ export class Card {
 
     // Select user preferred voice type, if none, infer from current language
     if (!lang) {
-      lang = this.translate.currentLang === 'es' ? 'es-ES' : 'en-GB';
+      lang = this.translate.getCurrentLang() === 'es' ? 'es-ES' : 'en-GB';
     }
 
     await TextToSpeech.speak({

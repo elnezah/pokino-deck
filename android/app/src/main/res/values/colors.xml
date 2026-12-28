@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand colours (provisional, see docs/plans/ui-rebrand.md). Override the Capacitor library defaults. -->
+    <color name="colorPrimary">#102B5F</color>
+    <color name="colorPrimaryDark">#0A1A3A</color>
+    <color name="colorAccent">#D68618</color>
+</resources>

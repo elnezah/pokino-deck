@@ -1,9 +1,9 @@
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ModalsModule } from './../../modals/modals.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonicModule } from '@ionic/angular';
+import { IonicModule } from '@ionic/angular/lazy';
 import { SettingsPageRoutingModule } from './settings-routing.module';
 import { SettingsPage } from './settings.page';
 
@@ -14,7 +14,7 @@ import { SettingsPage } from './settings.page';
     IonicModule,
     SettingsPageRoutingModule,
     ModalsModule,
-    TranslateModule
+    TranslatePipe
   ],
   declarations: [SettingsPage]
 })

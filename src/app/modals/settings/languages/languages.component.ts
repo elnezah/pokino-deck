@@ -1,20 +1,23 @@
 import { ToolboxService } from './../../../services/toolbox.service';
 import { Card } from 'src/app/shared/card';
 import { TranslateService } from '@ngx-translate/core';
-import { ModalController } from '@ionic/angular';
+import { ModalController } from '@ionic/angular/lazy';
 import {
   Component,
   Input,
   OnChanges,
   OnInit,
   SimpleChanges,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
 
 @Component({
-  selector: 'app-languages',
-  templateUrl: './languages.component.html',
-  styleUrls: ['./languages.component.scss'],
+    selector: 'app-languages',
+    templateUrl: './languages.component.html',
+    styleUrls: ['./languages.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class LanguagesComponent implements OnInit, OnChanges {
   private static readonly TAG = 'LanguagesComponent';

@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 type Prize = { titleKey: string; textKey: string; imagePath: string };
 
 @Component({
-  selector: 'app-instructions',
-  templateUrl: './instructions.page.html',
-  styleUrls: ['./instructions.page.scss'],
+    selector: 'app-instructions',
+    templateUrl: './instructions.page.html',
+    styleUrls: ['./instructions.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class InstructionsPage implements OnInit {
   private static readonly TAG = 'InstructionsPage';

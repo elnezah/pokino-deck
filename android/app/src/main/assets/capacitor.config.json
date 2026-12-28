@@ -1,7 +1,9 @@
 {
-	"appId": "io.ionic.starter",
+	"appId": "es.elpokino.app",
 	"appName": "pokino-deck",
 	"webDir": "www",
-	"bundledWebRuntime": false,
+	"server": {
+		"androidScheme": "http"
+	},
 	"hideLogs": true
 }

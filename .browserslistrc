@@ -9,10 +9,10 @@
 #   npx browserslist
 
 
-Chrome >=60
-ChromeAndroid >=60
-Firefox >=63
+Chrome >=89
+ChromeAndroid >=89
+Firefox >=75
 Firefox ESR
-Edge >=79
-Safari >=13
-iOS >=13
+Edge >=89
+Safari >=16
+iOS >=16

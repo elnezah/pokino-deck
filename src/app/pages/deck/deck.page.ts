@@ -11,21 +11,23 @@ import {
   lsKeyAutoflipTime,
   lsKeySavedDeck,
 } from '../../services/data-repository.service';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {
   AlertController,
   AnimationController,
   ModalController,
   NavController,
   ToastController,
-} from '@ionic/angular';
+} from '@ionic/angular/lazy';
 import { Deck, DeckRestoreObject, DeckStatus } from '../../shared/deck';
 import { Subscription, timer } from 'rxjs';
 import { Card } from '../../shared/card';
 @Component({
-  selector: 'app-deck',
-  templateUrl: './deck.page.html',
-  styleUrls: ['./deck.page.scss'],
+    selector: 'app-deck',
+    templateUrl: './deck.page.html',
+    styleUrls: ['./deck.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class DeckPage {
   private static readonly TAG = 'DeckPage';

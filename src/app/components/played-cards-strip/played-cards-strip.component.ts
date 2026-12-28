@@ -5,21 +5,24 @@ import {
   OnChanges,
   OnInit,
   SimpleChanges,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { trigger, transition, style, animate } from '@angular/animations';
 
 @Component({
-  selector: 'app-played-cards-strip',
-  templateUrl: './played-cards-strip.component.html',
-  styleUrls: ['./played-cards-strip.component.scss'],
-  animations: [
-    trigger('slideInOut', [
-      transition(':enter', [
-        style({ transform: 'translateX(-100%)' }),
-        animate('200ms', style({ transform: 'translateX(0%)' })),
-      ]),
-    ]),
-  ],
+    selector: 'app-played-cards-strip',
+    templateUrl: './played-cards-strip.component.html',
+    styleUrls: ['./played-cards-strip.component.scss'],
+    animations: [
+        trigger('slideInOut', [
+            transition(':enter', [
+                style({ transform: 'translateX(-100%)' }),
+                animate('200ms', style({ transform: 'translateX(0%)' })),
+            ]),
+        ]),
+    ],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class PlayedCardsStripComponent implements OnInit, OnChanges {
   private static readonly TAG = 'PlayedCardsStripComponent';

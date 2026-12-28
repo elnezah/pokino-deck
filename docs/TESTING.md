@@ -10,28 +10,22 @@ Coverage target: none is defined. See [INVARIANTS.md § Testing & Quality](../IN
 
 ## Test Organisation
 
-Unit specs sit next to their sources as `*.spec.ts` (Angular CLI convention). `src/test.ts` loads them all.
+Unit specs sit next to their sources as `*.spec.ts` (Angular CLI convention).
 
 ```
 src/app/
-├── app.component.spec.ts
 ├── shared/deck.spec.ts
-├── services/toolbox.service.spec.ts
-├── components/*/*.component.spec.ts
-├── modals/**/*.component.spec.ts
-├── home/home.page.spec.ts
-└── pages/*/*.page.spec.ts
-e2e/                       # Protractor scaffold, stale, not wired to make
+├── shared/card.spec.ts
+└── services/data-repository.service.spec.ts
 ```
 
-- **Runner**: Karma (`karma.conf.js`) + Jasmine, through `ng test` (`angular.json` → `test`).
+- **Runner**: Vitest + jsdom, through `ng test` (`angular.json` → `test`, builder `@angular/build:unit-test`).
 - **Finding tests**: same directory and base name as the source file.
+- There is no E2E suite. The old Protractor scaffold was removed.
 
 ## Current Baseline
 
-Every existing spec is a generated "should create" test. With `make test`, 15 specs run and 14 fail with `NullInjectorError: No provider for TranslateService` because the specs don't import `TranslateModule`. Report the failure count before and after a change. A real fix gives these specs `TranslateModule.forRoot()` (and `IonicModule.forRoot()` where needed).
-
-`e2e/` still expects the Ionic starter text "Start with Ionic UI Components". Protractor is deprecated, and there is no make target for it.
+`make test` runs 14 tests (deck, card, data-repository) and all pass. Compare counts before and after your change.
 
 ## Unit Testing Guidelines
 
@@ -47,14 +41,12 @@ Every existing spec is a generated "should create" test. With `make test`, 15 sp
 ## Running Tests
 
 ```bash
-make test         # single run, headless Chrome
-make test-watch   # watch mode, opens Chrome
+make test         # single run (Vitest + jsdom)
+make test-watch   # watch mode
 make check        # lint + typecheck + test
 ```
 
-Override the browser with `make test BROWSERS=Chrome`.
-
 ## Mocking & Fixtures
 
-- **Mock policy**: don't call Capacitor plugins in unit tests. Stub `DataRepositoryService` and `TextToSpeech`. Provide `TranslateModule.forRoot()` (no loader), or a stub `TranslateService`.
+- **Mock policy**: don't call Capacitor plugins in unit tests. Capacitor plugin proxies cannot be spied on and `vi.mock` is not supported by Angular's builder, so test through the web implementations (jsdom `localStorage` for Preferences, a stubbed `window.speechSynthesis` for TTS).
 - **Fixtures**: none exist yet.

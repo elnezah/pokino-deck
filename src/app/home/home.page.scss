@@ -9,12 +9,16 @@
   width: 100%;
   margin: 0;
 
-  background: url('../../assets/img/homepage-background-dark.jpg') 0 0/100% 100% no-repeat;
-  background-size: cover;
-  background-position: center;
+  background: var(--pk-table-bg);
 }
 
 
 #copiright-label {
-  color: var(--ion-color-light, #f4f5f8);
+  color: var(--pk-cream-200);
+}
+
+.home-logo {
+  display: block;
+  width: 100%;
+  height: auto;
 }
