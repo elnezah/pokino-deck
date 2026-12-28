@@ -10,7 +10,7 @@ Coverage target: none is defined. See [INVARIANTS.md § Testing & Quality](../IN
 
 ## Test Organisation
 
-Unit specs sit next to their sources as `*.spec.ts` (Angular CLI convention). `src/test.ts` loads them all.
+Unit specs sit next to their sources as `*.spec.ts` (Angular CLI convention).
 
 ```
 src/app/
